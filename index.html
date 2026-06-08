@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARMTEC | Roadmap Estratégico — Tatiane Oliveira Gomes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#0a0a0a;
+  --card:#141414;
+  --card2:#1a1a1a;
+  --or:#FF6B00;
+  --orl:#FF8C35;
+  --org:#FF6B0012;
+  --orb:#FF6B0030;
+  --orb2:#FF6B0055;
+  --wh:#FFFFFF;
+  --tx:#DEDEDE;
+  --txm:#777777;
+  --gr2:#222222;
+  --gr3:#2e2e2e;
+  --gn:#22c55e;
+  --gnd:#22c55e12;
+  --gnb:#22c55e30;
+  --bl:#60a5fa;
+  --bld:#60a5fa12;
+  --blb:#60a5fa30;
+  --rd:#ef4444;
+  --rdd:#ef444412;
+  --rdb:#ef444430;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);font-family:'Inter',sans-serif;color:var(--tx);font-size:14px;line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--or);border-radius:2px}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+/* HERO */
+.hero{position:relative;background:#0d0d0d;border-bottom:1px solid var(--orb2);padding:52px 40px 44px;text-align:center;overflow:hidden}
+.hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,#FF6B0018 0%,transparent 65%);pointer-events:none}
+.brand{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:6px;color:var(--or);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.hero-name{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--wh);margin-bottom:6px;line-height:1.1}
+.hero-name span{color:var(--or)}
+.hero-role{font-size:14px;color:var(--txm);margin-bottom:24px;font-weight:300;letter-spacing:.5px}
+.hero-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.hp{padding:5px 16px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid var(--orb2);color:var(--orl);background:var(--org);letter-spacing:.5px}
+.hero-mets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:420px;margin:0 auto}
+.hm{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:16px 10px;text-align:center}
+.hmv{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--or)}
+.hml{font-size:11px;color:var(--txm);margin-top:4px;letter-spacing:.5px}
+
+/* URGENCY */
+.urg{background:#130600;border:1.5px solid var(--or);border-radius:14px;margin:32px 32px 0;padding:22px 24px}
+.urg-t{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--or);text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.dot-pulse{width:8px;height:8px;border-radius:50%;background:var(--or);display:inline-block;animation:pu 1.5s ease-in-out infinite;flex-shrink:0}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+.urg-b{font-size:13px;color:var(--tx);line-height:1.8}
+.urg-b strong{color:var(--orl);font-weight:500}
+
+/* SECTION */
+.sec{padding:40px 32px 0}
+.sec-label{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:4px;color:var(--or);text-transform:uppercase;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--orb),transparent)}
+.div{height:1px;background:var(--gr2);margin:10px 0 20px}
+
+/* SCRIPT HERO */
+.scr-hero{background:#100500;border:2px solid var(--or);border-radius:16px;padding:28px 24px;margin-bottom:20px;position:relative}
+.scr-badge-abs{position:absolute;top:-12px;left:24px;background:var(--or);color:#fff;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:10px;font-family:'Syne',sans-serif}
+.scr-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--wh);margin-bottom:14px;margin-top:6px}
+.scr-msg{background:#1d0a00;border-left:3px solid var(--or);border-radius:0 10px 10px 0;padding:18px 20px;font-size:13px;color:var(--tx);line-height:1.85;font-style:italic;margin-bottom:14px}
+.scr-msg em{color:var(--orl);font-style:normal;font-weight:500}
+.scr-note{font-size:12px;color:var(--txm);line-height:1.65;background:var(--card2);border-radius:10px;padding:12px 14px;border:0.5px solid var(--gr3)}
+.scr-note strong{color:var(--orl);font-weight:500}
+
+/* CARDS */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+
+.c{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:16px;transition:border-color .2s}
+.c:hover{border-color:var(--gr3)}
+.c.hot{border-color:var(--orb2);background:#130600}
+.c.gn{border-color:var(--gnb);background:#061400}
+.c.bl{border-color:var(--blb);background:#03080f}
+.ct{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--wh);margin-bottom:8px}
+.cb{font-size:12px;color:var(--txm);line-height:1.7}
+.cb ul{padding-left:16px}
+.cb li{margin-bottom:4px}
+.cb a{color:var(--orl);text-decoration:none;font-weight:500}
+.cb a:hover{text-decoration:underline}
+
+.tgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tg{font-size:10px;padding:3px 9px;border-radius:8px;background:var(--gr2);color:var(--txm);border:0.5px solid var(--gr3);font-weight:500;letter-spacing:.3px}
+.tg.o{background:var(--org);color:var(--orl);border-color:var(--orb)}
+.tg.g{background:var(--gnd);color:var(--gn);border-color:var(--gnb)}
+.tg.b{background:var(--bld);color:var(--bl);border-color:var(--blb)}
+.tg.r{background:var(--rdd);color:var(--rd);border-color:var(--rdb)}
+
+/* SCRIPT BOXES */
+.sbox{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:16px;margin-bottom:10px}
+.sbl{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;color:var(--or);text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.sbt{font-size:12px;color:var(--txm);line-height:1.7;border-left:2px solid var(--orb);padding-left:12px;font-style:italic}
+
+/* ESPECIALIDADES */
+.esp{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:14px;transition:border-color .2s}
+.esp:hover{border-color:var(--orb)}
+.esp.hot{border-color:var(--orb2);background:#130600}
+.esp-nome{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--wh);margin-bottom:6px}
+.esp-dor{font-size:11px;color:var(--txm);line-height:1.5;margin-bottom:6px}
+.esp-gancho{font-size:11px;color:var(--or);line-height:1.5;font-style:italic}
+
+/* VENDA DIRETA */
+.vd{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;transition:border-color .2s}
+.vd:hover{border-color:var(--orb)}
+.vd.act{border-color:var(--orb2);background:#130600}
+.vdn{min-width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:'Syne',sans-serif}
+.vdt{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--wh);margin-bottom:4px}
+.vds{font-size:12px;color:var(--txm);line-height:1.6}
+
+/* TOOL */
+.tool{background:var(--card);border:1px solid var(--gr3);border-radius:12px;padding:18px;margin-bottom:14px}
+.th2{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif}
+.tico.ap{background:var(--org);color:var(--or);border:1px solid var(--orb)}
+.tico.al{background:var(--gnd);color:var(--gn);border:1px solid var(--gnb)}
+.tico.cl{background:var(--bld);color:var(--bl);border:1px solid var(--blb)}
+.tnm{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--wh)}
+.tsb{font-size:11px;color:var(--txm)}
+.tb{font-size:12px;color:var(--txm);line-height:1.7;margin-bottom:10px}
+
+.lnks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lnk{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:5px 12px;border-radius:8px;border:1px solid var(--orb);color:var(--orl);text-decoration:none;background:var(--org);font-weight:500;transition:opacity .2s;letter-spacing:.3px}
+.lnk:hover{opacity:.75}
+.lnk.g{border-color:var(--gnb);color:var(--gn);background:var(--gnd)}
+.lnk.b{border-color:var(--blb);color:var(--bl);background:var(--bld)}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--or) 0%,var(--orb) 60%,transparent 100%)}
+.ph{position:relative;margin-bottom:36px}
+.pdot{position:absolute;left:-23px;top:16px;width:12px;height:12px;border-radius:50%;border:2px solid var(--or);background:var(--dark);z-index:2}
+.pdot.big{width:16px;height:16px;left:-25px;top:14px;background:var(--or);box-shadow:0 0 0 5px var(--org)}
+.phd{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pdate{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;color:var(--or);font-weight:700;text-transform:uppercase;white-space:nowrap}
+.ptitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--wh)}
+.badge{font-size:10px;padding:4px 12px;border-radius:12px;font-weight:600;margin-left:auto;white-space:nowrap;font-family:'Syne',sans-serif;letter-spacing:.5px}
+.bo{background:var(--or);color:#fff}
+.bm{background:var(--gr2);color:var(--orl);border:1px solid var(--orb)}
+.bg{background:var(--gr2);color:var(--txm);border:1px solid var(--gr3)}
+
+/* METRICS */
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-bottom:16px}
+.met{background:var(--card);border:1px solid var(--orb);border-radius:10px;padding:14px;text-align:center}
+.mv{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--or);line-height:1}
+.ml{font-size:11px;color:var(--txm);margin-top:5px;letter-spacing:.3px}
+
+/* FUNNEL */
+.fun{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.fs{background:var(--card);border-left:3px solid var(--or);border-radius:0 10px 10px 0;padding:12px 16px;display:flex;align-items:flex-start;gap:12px}
+.fn{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--or);min-width:22px;padding-top:1px}
+.ft{font-size:12px;color:var(--tx);font-weight:500}
+.f2{font-size:11px;color:var(--txm);margin-top:3px;line-height:1.55}
+
+/* KPI */
+.kt{width:100%;border-collapse:collapse;font-size:12px}
+.kt tr{border-bottom:1px solid var(--gr2)}
+.kt td{padding:8px 0;color:var(--txm)}
+.kt td:first-child{color:var(--tx);width:58%}
+.kt td:last-child{color:var(--orl);text-align:right;font-weight:600}
+
+/* CALENDAR */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;margin-bottom:14px}
+.dc{background:var(--card);border:1px solid var(--gr3);border-radius:10px;padding:10px 6px;text-align:center}
+.dc.on{border-color:var(--orb2);background:#130600}
+.dn{font-family:'Syne',sans-serif;font-size:9px;color:var(--or);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.dt{font-size:10px;color:var(--txm);line-height:1.4}
+
+/* CONTRACT */
+.ctr{background:#061400;border:1px solid var(--gnb);border-radius:12px;padding:18px;margin-bottom:12px}
+.ctr-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ctr-badge{font-size:10px;padding:4px 12px;border-radius:8px;background:var(--gnd);color:var(--gn);border:1px solid var(--gnb);font-weight:600;font-family:'Syne',sans-serif;letter-spacing:.5px}
+.ctr-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--wh)}
+.cf{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #22c55e15;font-size:12px}
+.cfl{color:var(--txm);width:42%;flex-shrink:0}
+.cfb{color:#22c55e55;font-style:italic}
+.cfv{color:var(--gn);font-weight:500}
+
+/* WARN */
+.warn{background:#150800;border:1px solid var(--orb2);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--orl);margin-top:14px;line-height:1.7}
+.warn strong{color:var(--wh);font-weight:500}
+
+/* FARMTEC */
+.ftec{background:#0d0500;border:2px solid var(--orb2);border-radius:18px;padding:40px 32px;margin:40px 32px 0;text-align:center;position:relative;overflow:hidden}
+.ftec-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,#FF6B0020 0%,transparent 60%);pointer-events:none}
+.ftl{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:5px;color:var(--or);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.ftt{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--wh);margin-bottom:8px;line-height:1.2}
+.fts{font-size:14px;color:var(--orl);margin-bottom:22px;font-style:italic}
+.ftb{font-size:13px;color:var(--txm);line-height:1.85;max-width:520px;margin:0 auto 26px}
+.ftb strong{color:var(--tx);font-weight:500}
+.ftps{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:0;text-align:left}
+.ftp{background:#1a0900;border:1px solid var(--orb2);border-radius:12px;padding:14px;font-size:12px;color:var(--txm);line-height:1.65}
+.ftp strong{display:block;color:var(--orl);margin-bottom:4px;font-size:12px;font-weight:600;font-family:'Syne',sans-serif}
+
+/* FOOTER */
+.footer{text-align:center;padding:36px 32px 32px;font-size:11px;color:var(--txm);border-top:1px solid var(--gr2);margin-top:48px;letter-spacing:.5px;line-height:1.8}
+.footer span{color:var(--or)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="brand">FARMTEC · Método · Confidencial</div>
+  <div class="hero-name">Tatiane <span>Oliveira</span> Gomes</div>
+  <div class="hero-role">Secretaria Virtual & Gestão Administrativa para Saúde</div>
+  <div class="hero-pills">
+    <span class="hp">Início · 08 jun 2026</span>
+    <span class="hp">Meta · 22 jul 2026</span>
+    <span class="hp">44 dias de execução</span>
+    <span class="hp">Fase de Tração 0→1</span>
+  </div>
+  <div class="hero-mets">
+    <div class="hm"><div class="hmv">10</div><div class="hml">Clientes ativos</div></div>
+    <div class="hm"><div class="hmv">R$25k</div><div class="hml">Faturamento/mês</div></div>
+    <div class="hm"><div class="hmv">0→1</div><div class="hml">Fase atual</div></div>
+  </div>
+</div>
+
+<!-- URGÊNCIA -->
+<div class="urg">
+  <div class="urg-t"><span class="dot-pulse"></span>Prioridade absoluta — venda direta antes de tudo</div>
+  <div class="urg-b">O diagnóstico FARMTEC é inequívoco: clareza estratégica e previsibilidade de vendas em <strong>nível crítico 1/5</strong>. Nenhuma ação importa antes de fechar o primeiro cliente. <strong>1 reunião de diagnóstico por dia</strong> é a meta mínima inegociável. Conteúdo, site e automação são suporte — sem venda direta acontecendo hoje, tudo o mais é ruído.</div>
+</div>
+
+<!-- SCRIPT DE CHOQUE -->
+<div class="sec">
+  <div class="sec-label">Script de choque inicial — primeiro contato</div>
+
+  <div class="scr-hero">
+    <div class="scr-badge-abs">Script principal · usar agora</div>
+    <div class="scr-title">Abordagem de impacto — perda de R$20.000/mês</div>
+    <div class="scr-msg">
+      "Olá, Dr(a) [Nome]! Sou a Tatiane, da <em>MedAdmin Soluções</em>. Analisei o perfil da sua clínica e, com base no que vejo em consultórios do mesmo porte, existe uma grande chance de que você esteja perdendo em torno de <em>R$20.000 por mês</em> sem nem perceber — simplesmente por falta de revisão e organização dos relatórios administrativos e de faturamento.<br><br>
+      Não é culpa sua, é algo que afeta a maioria das clínicas que não tem um processo estruturado.<br><br>
+      Se você quiser saber exatamente como isso acontece e o que fazer para reverter, é só me responder: <em>Quero saber.</em> Te explico tudo em 15 minutos, sem compromisso."
+    </div>
+    <div class="scr-note">
+      <strong>Por que funciona:</strong> apresenta um número concreto de perda (ancoragem), gera curiosidade sem revelar tudo, elimina a culpa do médico, e usa uma CTA de baixíssimo atrito ("quero saber") que convida sem pressionar. O nome fictício <strong>MedAdmin Soluções</strong> passa credibilidade de empresa estruturada.
+    </div>
+  </div>
+
+  <div class="sbox">
+    <div class="sbl">Variação WhatsApp — mais direto</div>
+    <div class="sbt">"Oi, Dr(a) [Nome], tudo bem? Sou Tatiane da MedAdmin Soluções. Trabalho com gestão administrativa para médicos e quase sempre identifico perdas de R$15k a R$25k/mês em clínicas do seu porte por falta de revisão de relatórios. Você quer que eu te mostre como isso funciona em 15 minutos? Sem nenhum compromisso."</div>
+  </div>
+  <div class="sbox">
+    <div class="sbl">Variação LinkedIn — mais formal</div>
+    <div class="sbt">"Olá, Dr(a) [Nome]. Sou especialista em gestão administrativa para clínicas médicas pela MedAdmin Soluções. Em consultórios do seu porte, é muito comum identificarmos perdas de até R$20.000 mensais por desorganização nos relatórios e processos de faturamento. Você teria interesse em entender como esse cenário pode estar impactando a sua receita?"</div>
+  </div>
+  <div class="sbox">
+    <div class="sbl">Variação Instagram DM — mais humano</div>
+    <div class="sbt">"Oi, Dr(a) [Nome]! Vi sua clínica no Instagram e fiquei curiosa. Trabalho com organização administrativa para médicos e sempre que analiso uma clínica do seu tamanho, encontro pelo menos R$15k a R$20k sendo perdidos todo mês em relatórios não revisados. Se quiser que eu dê uma olhada no seu caso, é só falar 'quero saber' e eu te explico tudo."</div>
+  </div>
+  <div class="sbox">
+    <div class="sbl">Follow-up D+2 — sem resposta</div>
+    <div class="sbt">"Dr(a) [Nome], só passando para lembrar minha mensagem anterior. Sei que é muita coisa para um médico em dia cheio. Mas se essa questão dos R$20k/mês de perda fizer sentido para você, estou disponível essa semana para uma conversa de 15 minutos. O que acha?"</div>
+  </div>
+  <div class="sbox">
+    <div class="sbl">Quando o médico responde "quero saber" — o que falar</div>
+    <div class="sbt">"Perfeito! Então vamos marcar uma conversa de 15 minutos. Eu faço um diagnóstico rápido da sua situação administrativa e te mostro exatamente onde estão essas perdas no seu caso específico. Pode ser hoje à tarde ou amanhã de manhã? Me diz o melhor horário para você."</div>
+  </div>
+  <div class="sbox">
+    <div class="sbl">Script Apify personalizado — lead captado via Google Maps</div>
+    <div class="sbt">"Encontrei sua clínica no Google Maps com ótimas avaliações. Trabalho com secretaria virtual especializada em saúde e ajudo clínicas como a sua a organizar agenda, cobranças e faturamento para que você foque só nos pacientes. Posso te mostrar como em 15 minutos?"</div>
+  </div>
+</div>
+
+<!-- ESPECIALIDADES -->
+<div class="sec">
+  <div class="sec-label">Especialidades médicas — onde buscar clientes</div>
+  <p style="font-size:12px;color:var(--txm);margin-bottom:18px;line-height:1.7">Cada especialidade tem uma dor administrativa específica. Use o gancho certo para cada médico — isso aumenta a taxa de resposta em até 3x comparado a uma mensagem genérica.</p>
+
+  <div class="g4">
+    <div class="esp hot">
+      <div class="esp-nome">Dermatologia</div>
+      <div class="esp-dor">Alta demanda, agenda cheia, faturamento de procedimentos complexo</div>
+      <div class="esp-gancho">"Clínicas de derma perdem até R$18k/mês em cobranças de procedimentos não faturados"</div>
+      <div class="tgs"><span class="tg o">Alta prioridade</span></div>
+    </div>
+    <div class="esp hot">
+      <div class="esp-nome">Ortopedia</div>
+      <div class="esp-dor">Cirurgias, convênios, OPME — burocracia pesada e faturamento complexo</div>
+      <div class="esp-gancho">"A maioria dos ortopedistas não sabe quanto está deixando de receber por falha no faturamento cirúrgico"</div>
+      <div class="tgs"><span class="tg o">Alta prioridade</span></div>
+    </div>
+    <div class="esp hot">
+      <div class="esp-nome">Ginecologia</div>
+      <div class="esp-dor">Pacientes recorrentes, agenda densa, cobranças de convênio frequentes</div>
+      <div class="esp-gancho">"Clínicas de gineco perdem consultas por falha na confirmação e reagendamento"</div>
+      <div class="tgs"><span class="tg o">Alta prioridade</span></div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Pediatria</div>
+      <div class="esp-dor">Agenda intensa, pais ansiosos, muita demanda fora do horário</div>
+      <div class="esp-gancho">"Pediatras perdem até 30% da agenda por falta de confirmação automática"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Cardiologia</div>
+      <div class="esp-dor">Exames complementares, laudos, convênios — processo burocrático alto</div>
+      <div class="esp-gancho">"Relatórios de cardiologia têm alta taxa de glosa por erros de codificação"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Clínica Geral</div>
+      <div class="esp-dor">Volume alto de consultas, inadimplência, controle de retornos</div>
+      <div class="esp-gancho">"Clínicos gerais perdem receita por falta de controle de retorno e cobranças em aberto"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Oftalmologia</div>
+      <div class="esp-dor">Cirurgias, convênios exigentes, laudos técnicos</div>
+      <div class="esp-gancho">"Alta taxa de glosa em procedimentos oftalmológicos por erro de documentação"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Psiquiatria</div>
+      <div class="esp-dor">Sessões longas, controle de retorno, faturamento particular</div>
+      <div class="esp-gancho">"Psiquiatras perdem receita por falta de controle de agenda e follow-up"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Neurologia</div>
+      <div class="esp-dor">Laudos complexos, exames de alta complexidade, convênios restritivos</div>
+      <div class="esp-gancho">"Faturamento de neurologista é um dos mais complexos — e mais propensos a glosa"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Endocrinologia</div>
+      <div class="esp-dor">Pacientes crônicos, retornos frequentes, exames laboratoriais</div>
+      <div class="esp-gancho">"A recorrência do endocrinologista é um ativo — mas só se a agenda for bem gerida"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Urologia</div>
+      <div class="esp-dor">Procedimentos ambulatoriais, convênios, alta variação de faturamento</div>
+      <div class="esp-gancho">"Urologistas têm grande variação mensal de receita — sinal de desorganização financeira"</div>
+    </div>
+    <div class="esp">
+      <div class="esp-nome">Odontologia</div>
+      <div class="esp-dor">Parcelamentos, inadimplência, agenda com múltiplos pacientes por hora</div>
+      <div class="esp-gancho">"Clínicas odontológicas perdem receita por falta de controle de cobranças parceladas"</div>
+    </div>
+  </div>
+
+  <div class="warn">Estratégia: comece pelas 3 especialidades de <strong>alta prioridade</strong> (dermatologia, ortopedia, ginecologia). Maior ticket médio, faturamento mais complexo, maior dor e maior disposição a pagar. No Apify: buscar por especialidade separada + cidade para listas mais qualificadas.</div>
+</div>
+
+<!-- VENDA DIRETA -->
+<div class="sec">
+  <div class="sec-label">Venda direta — como conseguir médicos presencialmente</div>
+
+  <div class="vd act">
+    <div class="vdn">1</div>
+    <div><div class="vdt">Prospecção em clínicas físicas</div><div class="vds">Visitar clínicas e consultórios em pessoa. Pedir para falar com o responsável administrativo ou o médico. Frase de abertura: "Trabalho com gestão administrativa para médicos — identifiquei que clínicas do seu porte costumam ter perdas no faturamento. Posso deixar um material?"</div></div>
+  </div>
+  <div class="vd act">
+    <div class="vdn">2</div>
+    <div><div class="vdt">Congressos e eventos médicos</div><div class="vds">CRM regional, CREMESP, Sbim, Febrasgo, Sobrasp — eventos presenciais onde médicos circulam. Levar cartão com QR Code para WhatsApp. Gancho: "Você sabe quanto está perdendo por mês em cobranças não realizadas?"</div></div>
+  </div>
+  <div class="vd act">
+    <div class="vdn">3</div>
+    <div><div class="vdt">Parceria com assessores de plano de saúde</div><div class="vds">Corretores que vendem planos para clínicas já têm acesso direto a médicos. Propor parceria de indicação com comissão de 10% do primeiro mês por cliente fechado. Eles indicam, você fecha e divide.</div></div>
+  </div>
+  <div class="vd">
+    <div class="vdn">4</div>
+    <div><div class="vdt">Parceria com contadores de clínicas médicas</div><div class="vds">Contadores que atendem médicos já sabem da desorganização financeira dos clientes. Propor: "Quando seu cliente tiver problema de organização administrativa, me indica." Comissão por indicação fechada.</div></div>
+  </div>
+  <div class="vd">
+    <div class="vdn">5</div>
+    <div><div class="vdt">Grupos de WhatsApp de médicos locais</div><div class="vds">Buscar grupos de médicos por especialidade ou região. Pedir indicação para entrar. Participar com conteúdo útil por 1 semana antes de se apresentar. Depois: post de posicionamento com o gancho da perda de R$20k.</div></div>
+  </div>
+  <div class="vd">
+    <div class="vdn">6</div>
+    <div><div class="vdt">Parceria com softwares médicos</div><div class="vds">Sistemas como iClinic, Nuvem Médica, Tasy — usuários já têm dor operacional. Entrar em contato com revendedores locais e propor indicação mútua. Quem usa software mas não tem gestão é o cliente ideal.</div></div>
+  </div>
+  <div class="vd">
+    <div class="vdn">7</div>
+    <div><div class="vdt">Indicação ativa dos primeiros clientes</div><div class="vds">A partir do 2º ou 3º cliente, pedir indicação ativa: "Você conhece algum colega médico com dificuldade administrativa? Seria um favor me indicar." Incentivo: 1 mês de desconto para quem indicar um cliente fechado.</div></div>
+  </div>
+</div>
+
+<!-- FERRAMENTAS -->
+<div class="sec">
+  <div class="sec-label">Ferramentas de captação — Apify + All Leads + Claude</div>
+
+  <div class="tool">
+    <div class="th2">
+      <div class="tico ap">A</div>
+      <div><div class="tnm">Apify — leads do Google Maps em minutos</div><div class="tsb">Extrai clínicas, telefones, sites e e-mails automaticamente por cidade e especialidade</div></div>
+    </div>
+    <div class="tb">Buscar "clínica dermatológica São Paulo", "consultório ortopedia SP" e baixar CSV com nome, telefone, site e WhatsApp de centenas de leads. Conectar ao Claude via MCP para qualificar e gerar scripts personalizados em escala.</div>
+    <div class="g3">
+      <div class="c"><div class="ct">Passo 1 · Criar conta</div><div class="cb">apify.com → criar conta gratuita (US$5 de crédito incluso). Sem cartão para começar.</div></div>
+      <div class="c"><div class="ct">Passo 2 · Google Maps Scraper</div><div class="cb">Apify Store → "Google Maps Scraper" → digitar especialidade + cidade → executar → exportar CSV.</div></div>
+      <div class="c"><div class="ct">Passo 3 · Conectar Claude</div><div class="cb">Claude Desktop → Settings → Add MCP Server → URL: mcp.apify.com → autenticar OAuth → pronto.</div></div>
+    </div>
+    <div class="lnks">
+      <a class="lnk" href="https://apify.com/compass/crawler-google-places" target="_blank">→ Google Maps Scraper</a>
+      <a class="lnk" href="https://blog.apify.com/step-by-step-guide-to-scraping-google-maps/" target="_blank">→ Tutorial Google Maps</a>
+      <a class="lnk" href="https://use-apify.com/blog/apify-claude-desktop-mcp" target="_blank">→ Conectar ao Claude 2026</a>
+      <a class="lnk" href="https://www.youtube.com/watch?v=M3MKLvQ-rMQ" target="_blank">▶ Vídeo YouTube (EN)</a>
+      <a class="lnk" href="https://docs.apify.com/platform/integrations/mcp" target="_blank">→ Documentação MCP</a>
+    </div>
+    <div class="tgs" style="margin-top:12px"><span class="tg o">Gratuito para começar</span><span class="tg o">Export CSV/Excel</span><span class="tg o">MCP + Claude integrado</span></div>
+  </div>
+
+  <div class="tool">
+    <div class="th2">
+      <div class="tico al">AL</div>
+      <div><div class="tnm">All Leads — base B2B nacional por CNAE</div><div class="tsb">Filtrar clínicas médicas por cidade e segmento no Brasil inteiro</div></div>
+    </div>
+    <div class="tb">Filtrar por CNAE 8630-5 (atividades médicas ambulatoriais), selecionar cidade, exportar lista com CNPJ, telefone e e-mail. Meta: 50 leads frescos toda manhã para alimentar o CRM e as mensagens do dia.</div>
+    <div class="lnks">
+      <a class="lnk g" href="https://www.allleads.com.br" target="_blank">→ allleads.com.br</a>
+      <a class="lnk g" href="https://www.youtube.com/results?search_query=all+leads+prospecção+tutorial+b2b" target="_blank">▶ Tutorial YouTube All Leads</a>
+    </div>
+    <div class="tgs" style="margin-top:12px"><span class="tg g">Dados brasileiros</span><span class="tg g">CNAE médico 8630-5</span><span class="tg g">Export direto</span><span class="tg g">CRM integrado</span></div>
+  </div>
+
+  <div class="tool">
+    <div class="th2">
+      <div class="tico cl">C</div>
+      <div><div class="tnm">Claude como co-piloto comercial</div><div class="tsb">IA integrada ao Apify para qualificar e criar scripts em escala</div></div>
+    </div>
+    <div class="tb">Com Apify conectado via MCP, pedir ao Claude diretamente: "Busque 80 clínicas de dermatologia em São Paulo com avaliação acima de 4 estrelas e crie uma mensagem personalizada para cada uma usando o nome da clínica e especialidade, seguindo este tom: [colar script de choque]."</div>
+    <div class="lnks">
+      <a class="lnk b" href="https://docs.apify.com/platform/integrations/mcp" target="_blank">→ Documentação MCP Apify</a>
+      <a class="lnk b" href="https://github.com/apify/apify-mcp-server" target="_blank">→ GitHub oficial MCP</a>
+      <a class="lnk b" href="https://use-apify.com/blog/apify-mcp-claude-desktop" target="_blank">→ Guia completo 2026</a>
+    </div>
+    <div class="tgs" style="margin-top:12px"><span class="tg b">MCP Server</span><span class="tg b">Claude Desktop</span><span class="tg b">Scripts em escala</span><span class="tg b">OAuth integração</span></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="sec">
+  <div class="sec-label">Cronograma — de trás pra frente</div>
+  <div class="tl">
+
+    <!-- FASE 4 -->
+    <div class="ph">
+      <div class="pdot big"></div>
+      <div class="phd"><span class="pdate">22 de julho</span><span class="ptitle">META FINAL — Fase 4</span><span class="badge bo">DESTINO</span></div>
+      <div class="mets">
+        <div class="met"><div class="mv">10</div><div class="ml">Clientes ativos</div></div>
+        <div class="met"><div class="mv">R$25k</div><div class="ml">Faturamento/mês</div></div>
+        <div class="met"><div class="mv">Auto</div><div class="ml">Captação ativa</div></div>
+        <div class="met"><div class="mv">100%</div><div class="ml">Funil rodando</div></div>
+      </div>
+      <div class="g2">
+        <div class="c hot"><div class="ct">Captação automatizada</div><div class="cb">Apify rodando buscas semanais por especialidade. All Leads alimentando CRM. Claude gerando scripts diariamente. Script de choque disparado em escala.</div></div>
+        <div class="c hot"><div class="ct">Presença digital consolidada</div><div class="cb">Instagram com leads entrando, LinkedIn ativo, site indexado, YouTube com alcance orgânico, WhatsApp convertendo 24h/dia.</div></div>
+        <div class="c hot"><div class="ct">Operação previsível</div><div class="cb">Contratos assinados, relatórios entregues no prazo, clientes satisfeitos indicando novos, faturamento crescendo mês a mês.</div></div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="ph">
+      <div class="pdot"></div>
+      <div class="phd"><span class="pdate">07 – 22 jul</span><span class="ptitle">FASE 3 — Aceleração & Escala</span><span class="badge bm">Semanas 5–6</span></div>
+      <div class="g2">
+        <div class="c"><div class="ct">Fechar clientes 6 a 10</div><div class="cb"><ul><li>Indicações dos 5 primeiros clientes</li><li>Apify: nova rodada por especialidade</li><li>All Leads: 50 contatos frescos/semana</li><li>Eventos médicos + venda direta ativa</li></ul></div><div class="tgs"><span class="tg o">Prospecção ativa</span></div></div>
+        <div class="c"><div class="ct">Conteúdo que converte</div><div class="cb"><ul><li>2x carrosséis/semana (resultado real)</li><li>1x Reel de caso de sucesso</li><li>Vídeos YouTube 4 e 5</li><li>Stories: depoimento de cliente</li></ul></div></div>
+        <div class="c"><div class="ct">KPIs semanas 5–6</div><div class="cb"><table class="kt"><tr><td>Reuniões/semana</td><td>6+</td></tr><tr><td>Propostas enviadas</td><td>4+</td></tr><tr><td>Clientes fechados</td><td>2–3</td></tr><tr><td>Faturamento</td><td>R$18k→25k</td></tr></table></div></div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="ph">
+      <div class="pdot"></div>
+      <div class="phd"><span class="pdate">25 jun – 06 jul</span><span class="ptitle">FASE 2 — Conversão & Crescimento</span><span class="badge bm">Semanas 3–4</span></div>
+      <div class="mets" style="margin-bottom:16px">
+        <div class="met"><div class="mv">5</div><div class="ml">Clientes ativos</div></div>
+        <div class="met"><div class="mv">R$12k</div><div class="ml">Faturamento</div></div>
+      </div>
+      <div class="g3">
+        <div class="c hot"><div class="ct">Carrossel 1 — Educativo</div><div class="cb" style="font-style:italic;color:var(--orl);margin-bottom:8px">"5 erros que fazem clínicas perder R$20k/mês"</div><div class="cb">Capa impactante → erro + solução → CTA WhatsApp</div><div class="tgs"><span class="tg o">Alta entrega</span></div></div>
+        <div class="c hot"><div class="ct">Carrossel 2 — Transformação</div><div class="cb" style="font-style:italic;color:var(--orl);margin-bottom:8px">"Antes e depois: organizei essa clínica em 7 dias"</div><div class="cb">Problema real → processo → resultado + depoimento</div><div class="tgs"><span class="tg o">Social proof</span></div></div>
+        <div class="c hot"><div class="ct">Carrossel 3 — Oferta</div><div class="cb" style="font-style:italic;color:var(--orl);margin-bottom:8px">"Como é trabalhar com secretaria virtual"</div><div class="cb">Serviços → preços → como começar → CTA</div><div class="tgs"><span class="tg o">Conversão</span></div></div>
+      </div>
+      <div class="div"></div>
+      <div class="g3">
+        <div class="c"><div class="ct">Reel 1 — Hook de dor (30s)</div><div class="cb">"Você sabe quanto sua clínica perde?" + número na tela + CTA diagnóstico gratuito.</div></div>
+        <div class="c"><div class="ct">Reel 2 — Bastidor (60s)</div><div class="cb">Rotina real: agenda, cobrança, relatório. Humaniza e gera autoridade.</div></div>
+        <div class="c"><div class="ct">Reel 3 — Resultado (45s)</div><div class="cb">"Em 30 dias recuperei R$X para essa clínica." Número + antes/depois + CTA.</div></div>
+      </div>
+      <div class="div"></div>
+      <div class="fun">
+        <div class="fs"><span class="fn">01</span><div><div class="ft">Atração · Script de choque + Apify + All Leads + Redes</div><div class="f2">Prospecção automatizada diária combinada com conteúdo orgânico</div></div></div>
+        <div class="fs"><span class="fn">02</span><div><div class="ft">Qualificação · "Quero saber" → conversa de 15 minutos</div><div class="f2">"Quem cuida da agenda? Existe inadimplência? Há perda de faturamento?"</div></div></div>
+        <div class="fs"><span class="fn">03</span><div><div class="ft">Diagnóstico gratuito · 30 minutos</div><div class="f2">Mostrar perdas reais, gargalos e o que seria diferente com o serviço</div></div></div>
+        <div class="fs"><span class="fn">04</span><div><div class="ft">Proposta personalizada · em até 24h</div><div class="f2">Escopo + benefícios + valor mensal + plano de implementação</div></div></div>
+        <div class="fs"><span class="fn">05</span><div><div class="ft">Fechamento · Contrato digital + onboarding</div><div class="f2">Contrato pronto → assinatura digital → início em até 3 dias úteis</div></div></div>
+      </div>
+    </div>
+
+    <!-- FASE 1 -->
+    <div class="ph">
+      <div class="pdot"></div>
+      <div class="phd"><span class="pdate">08 – 24 jun</span><span class="ptitle">FASE 1 — Fundação & Lançamento</span><span class="badge bg">Semanas 1–2</span></div>
+      <div class="g2">
+        <div class="c"><div class="ct">Instagram profissional</div><div class="cb"><ul><li>Bio: "Organização e recuperação de receita para clínicas"</li><li>Destaques: Serviços / Resultados / Sobre / FAQ</li><li>Foto profissional + identidade visual forte</li></ul></div></div>
+        <div class="c"><div class="ct">Estrutura online — site</div><div class="cb"><ul><li>Home: proposta de valor em 10s</li><li>Sobre: trajetória + credibilidade</li><li>Serviços: 6 pilares detalhados</li><li>CTA: WhatsApp + agendamento direto</li></ul></div><div class="tgs"><span class="tg o">Prioridade alta</span></div></div>
+        <div class="c"><div class="ct">Automação WhatsApp</div><div class="cb">1→ Boas-vindas<br>2→ Apresentação + vídeo<br>3→ FAQ automático<br>4→ Agendamento diagnóstico<br>5→ Follow-up D+2 e D+5</div><div class="tgs"><span class="tg o">ManyChat</span><span class="tg o">Z-API</span></div></div>
+      </div>
+      <div class="sec-label" style="margin-top:18px">Calendário editorial semanal</div>
+      <div class="cal">
+        <div class="dc on"><div class="dn">Seg</div><div class="dt">Org. administrativa para clínicas</div></div>
+        <div class="dc"><div class="dn">Ter</div><div class="dt">Erros de faturamento médico</div></div>
+        <div class="dc"><div class="dn">Qua</div><div class="dt">Bastidores do trabalho</div></div>
+        <div class="dc on"><div class="dn">Qui</div><div class="dt">Casos de sucesso</div></div>
+        <div class="dc"><div class="dn">Sex</div><div class="dt">Produtividade para médicos</div></div>
+        <div class="dc"><div class="dn">Sáb</div><div class="dt">Perguntas frequentes</div></div>
+        <div class="dc"><div class="dn">Dom</div><div class="dt">Planejamento da semana</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRATOS -->
+<div class="sec">
+  <div class="sec-label">Contratos prontos — só preencher</div>
+  <div class="ctr">
+    <div class="ctr-h"><span class="ctr-badge">Contrato 1</span><span class="ctr-title">Secretaria Virtual — Pacote Básico</span></div>
+    <div class="cf"><span class="cfl">Contratante (clínica):</span><span class="cfb">__________ [razão social + CNPJ]</span></div>
+    <div class="cf"><span class="cfl">Prestadora:</span><span class="cfv">Tatiane Oliveira Gomes</span></div>
+    <div class="cf"><span class="cfl">Escopo contratado:</span><span class="cfb">__________ [serviços selecionados]</span></div>
+    <div class="cf"><span class="cfl">Valor mensal:</span><span class="cfb">R$ __________ [conforme proposta]</span></div>
+    <div class="cf"><span class="cfl">Vencimento fatura:</span><span class="cfb">Todo dia __ do mês</span></div>
+    <div class="cf"><span class="cfl">Vigência:</span><span class="cfb">__ meses, renovação automática</span></div>
+    <div class="cf"><span class="cfl">Prazo de aviso prévio:</span><span class="cfv">30 dias corridos</span></div>
+    <div class="tgs" style="margin-top:12px"><span class="tg g">ZapSign · assinatura digital</span><span class="tg g">Enviar por WhatsApp ou e-mail</span></div>
+  </div>
+  <div class="ctr">
+    <div class="ctr-h"><span class="ctr-badge">Contrato 2</span><span class="ctr-title">Gestão Completa — Faturamento + Cobranças + Relatórios</span></div>
+    <div class="cf"><span class="cfl">Contratante:</span><span class="cfb">__________ [clínica + CNPJ]</span></div>
+    <div class="cf"><span class="cfl">Pacote:</span><span class="cfb">[ ] Básico &nbsp; [ ] Intermediário &nbsp; [ ] Completo</span></div>
+    <div class="cf"><span class="cfl">Faturamento médico:</span><span class="cfb">[ ] Sim &nbsp; [ ] Não</span></div>
+    <div class="cf"><span class="cfl">Cobranças hospitalares:</span><span class="cfb">[ ] Sim &nbsp; [ ] Não</span></div>
+    <div class="cf"><span class="cfl">Relatórios mensais:</span><span class="cfb">[ ] Sim &nbsp; [ ] Não</span></div>
+    <div class="cf"><span class="cfl">Valor mensal:</span><span class="cfb">R$ __________ [conforme proposta]</span></div>
+    <div class="cf"><span class="cfl">Prazo mínimo:</span><span class="cfb">__ meses com renovação automática</span></div>
+    <div class="tgs" style="margin-top:12px"><span class="tg g">100% digital</span><span class="tg g">Assinado em 5 minutos</span><span class="tg g">Claude gera contrato completo</span></div>
+  </div>
+  <div class="warn">Dica: peça ao Claude — <strong>"Gere um contrato de prestação de serviços de secretaria virtual para [nome da clínica], valor R$X, serviços: agenda + faturamento + cobranças, vigência 6 meses, foro São Paulo."</strong> Pronto em segundos, personalizando para cada cliente.</div>
+</div>
+
+<!-- FARMTEC FINAL -->
+<div class="ftec">
+  <div class="ftec-glow"></div>
+  <div class="ftl">FARMTEC · Método de Crescimento</div>
+  <div class="ftt">Tatiane, você tem tudo para crescer.</div>
+  <div class="fts">Falta o sistema. O FARMTEC é esse sistema.</div>
+  <div class="ftb">Seu diagnóstico revelou: <strong>liderança 5/5, eficiência operacional 4/5</strong> — a base está construída. O que trava é a ausência de um sistema de aquisição previsível, controle financeiro e automação estratégica integrados. Isso é exatamente o que o Método FARMTEC entrega.</div>
+  <div class="ftps">
+    <div class="ftp"><strong>Sistema de aquisição</strong>Apify + All Leads + scripts de choque + CRM + follow-up automático. Leads chegando todo dia.</div>
+    <div class="ftp"><strong>Automação comercial</strong>WhatsApp, proposta e contrato automatizados. Fechar cliente sem depender de esforço manual.</div>
+    <div class="ftp"><strong>Presença digital</strong>Site, Instagram, LinkedIn e YouTube atraindo o cliente certo 24 horas por dia.</div>
+    <div class="ftp"><strong>Estrutura financeira</strong>Separação PJ/PF, precificação correta, margem por cliente e fluxo de caixa previsível.</div>
+    <div class="ftp"><strong>Mentoria & execução</strong>Acompanhamento semanal, ajuste de rota e suporte direto para você não andar sozinha.</div>
+    <div class="ftp"><strong>Tecnologia integrada</strong>Claude + Apify + CRM trabalhando juntos para você escalar sem precisar contratar.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>FARMTEC</span> · Método de Crescimento · Documento Confidencial<br>
+  Tatiane Oliveira Gomes · Secretaria Virtual para Saúde · Junho 2026<br>
+  © 2026 Método FARMTEC · Todos os direitos reservados
+</div>
+
+</body>
+</html>
